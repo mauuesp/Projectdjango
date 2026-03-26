@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+    <div class="card">
+
+        <div class="card-header">
+            Artículos
+        </div>
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <p class="mb-0"><strong>Bienvenido {{ user.username }}</strong></p>
+
+                <div class="d-flex gap-2">
+                    <a href="{% url 'article_list' %}" class="btn btn-secondary">Todos</a>
+                    <a href="{% url 'my_articles' %}" class="btn btn-dark">Mis artículos</a>
+
+                    {% if perms.blog.add_article %}
+                    <a href="{% url 'article_create' %}" class="btn btn-primary">
+                        Nuevo artículo
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <hr>
+
+            {% for article in articles %}
+            <div class="card mb-3">
+                <div class="card-body">
+
+                    <h4 style="font-weight: 700;">{{ article.title }}</h4>
+                    <p style="color: #555;">{{ article.content|truncatewords:30 }}</p>
+
+                    <p><strong>Autor:</strong> {{ article.author.username }}</p>
+
+                    <div class="d-flex gap-2 mt-2">
+
+                        {% if perms.blog.change_article and article.author == user %}
+                        <a href="{% url 'article_edit' article.pk %}" class="btn btn-info btn-sm">Editar</a>
+                        {% endif %}
+
+                        {% if perms.blog.delete_article and article.author == user %}
+                        <a href="{% url 'article_delete' article.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+                        {% endif %}
+
+                        {% if perms.blog.publish_article and not article.published %}
+                        <a href="{% url 'article_publish' article.pk %}" class="btn btn-success btn-sm">Publicar</a>
+                        {% endif %}
+
+                        {% if article.published %}
+                        <span class="badge bg-success">Publicado</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Borrador</span>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+            </div>
+            {% empty %}
+                <p class="text-center">No hay artículos aún</p>
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-5">
+
+    <div class="card">
+        <div class="card-header">
+            Eliminar Artículo
+        </div>
+        <div class="card-body text-center">
+
+            <p style="font-size: 18px;">¿Estás seguro de que quieres eliminar este artículo?</p>
+
+            <div class="card mb-3" style="background: #fff3f3; border-color: #e74c3c;">
+                <div class="card-body">
+                    <h5 style="color: #e74c3c;">{{ article.title }}</h5>
+                </div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" style="
+                    background: #e74c3c;
+                    color: white;
+                    padding: 10px 24px;
+                    border: 2px solid #1a1a1a;
+                    border-radius: 30px;
+                    box-shadow: 4px 4px 0 #1a1a1a;
+                    font-family: 'Fredoka', sans-serif;
+                    font-size: 16px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    margin-right: 10px;
+                ">Sí, eliminar</button>
+
+                <a href="{% url 'article_list' %}" style="
+                    color: #6c5ce7;
+                    font-weight: 600;
+                    font-size: 16px;
+                ">Cancelar</a>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

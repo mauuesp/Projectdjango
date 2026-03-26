@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+    <div class="card">
+        <div class="card-header">
+            {{ form.instance.pk|yesno:"Editar,Nuevo" }} Artículo
+        </div>
+        <div class="card-body">
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div style="margin-bottom: 15px;">
+                    <label style="font-weight: bold;">Título</label>
+                    {{ form.title }}
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="font-weight: bold;">Contenido</label>
+                    {{ form.content }}
+                </div>
+
+                {% if form.errors %}
+                    <div style="color:red; margin-bottom:10px;">
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary">
+                    Guardar
+                </button>
+
+                <a href="{% url 'article_list' %}" style="
+                    margin-left: 10px;
+                    color: #6c5ce7;
+                    font-weight: 600;
+                    text-decoration: none;
+                ">Cancelar</a>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+</div>
+
+{% endblock %}
